@@ -1,0 +1,47 @@
+# JT-Attack on arcface, strictest pipeline. §6 / App. B.
+attack_mode: jt
+
+model_name: arcface
+detector: retinaface
+distance_func: euclidean
+use_threshold_type: far001_from_below
+lfw_funneled: false
+use_lmdb: true
+threshold_evaluation_method: lfw_10fold
+flip_test: false
+flip_test_for_masterface: false
+final_k: 1
+
+matchset:
+  lfw:
+    number_of_identities: 5749
+    detector: retinaface
+    instances_per_identity: 1
+unseen_matchset:
+  lfw:
+    number_of_identities: 0
+    detector: retinaface
+    instances_per_identity: -1
+
+match_set_number_of_clusters_list:
+- 1
+match_set_threshold_coefficient: 1
+match_set_distance_lock_balance: 0.99
+clustering_algorithm: spherical_kmeans
+seed_list:
+- 1
+
+optimizer_type: ga
+GA_number_of_generations: 1000
+GA_population_size: 100
+GA_max_parallel_clusters: 15
+j_attack_mode: true
+j_attack_N_values: [2, 3, 4, 5, 10, 20, 30, 40]
+j_attack_repetitions: 5
+j_attack_max_parallel: 9
+run_phase2: false
+source_face: data/source_faces/default.jpg
+deriveImg_loss_function: euclidean
+deriveImg_iterations: 1000
+deriveImg_perturbation_limit: 0.075
+save_matched_dodged_images: false

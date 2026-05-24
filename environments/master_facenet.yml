@@ -1,0 +1,40 @@
+# TensorFlow environment used for: FaceNet (CASIA) and FaceNet (VGG2).
+# These models depend on David Sandberg's FaceNet codebase, which is
+# TensorFlow 1.x-era and cannot share a process with newer PyTorch CUDA.
+#
+# Create with:
+#     conda env create -f environments/master_facenet.yml
+#
+# Activate with:
+#     conda activate master_facenet
+name: master_facenet
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - cudatoolkit=11.8
+  - cudnn=8.9
+  # TensorFlow stack
+  - tensorflow=2.13         # last TF compatible with sandberg/facenet weights
+  # Numerics + I/O
+  - numpy
+  - scipy
+  - scikit-learn
+  - pandas
+  - h5py
+  - pyyaml
+  - tqdm
+  - matplotlib
+  - opencv
+  - dlib
+  - pip:
+      # See master.yml: Pillow <10.4 bundles libpng 1.6.40 which clashes with
+      # opencv's newer libpng on the PNG16_0 symbol version.
+      - "Pillow>=10.4"
+      - lmdb                 # Python LMDB binding (not the conda-forge C lib)
+      - mtcnn
+      - retina-face          # tensorflow-compatible RetinaFace
+      - deepface             # provides FaceNet wrappers
+      - keras-facenet        # auto-downloads FaceNet weights to ~/.keras-facenet/

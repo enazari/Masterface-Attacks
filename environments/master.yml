@@ -1,0 +1,54 @@
+# PyTorch environment used for: ArcFace, CosFace, AdaFace-IR101, AdaFace-ViT.
+# (FaceNet variants use the separate `master_facenet.yml` env.)
+#
+# Create with:
+#     conda env create -f environments/master.yml
+#
+# Activate with:
+#     conda activate master
+name: master
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - cudatoolkit=11.8
+  - cudnn=8.9
+  # PyTorch stack
+  - pytorch=2.1
+  - torchvision
+  - pytorch-cuda=11.8
+  # Numerics + I/O
+  - numpy
+  - scipy
+  - scikit-learn
+  - pandas
+  - h5py
+  - pyyaml
+  - tqdm
+  - matplotlib
+  # Face-recognition tooling
+  - opencv
+  - dlib
+  - pip:
+      # Pillow >=10.4 bundles libpng >=1.6.43 (older wheels ship 1.6.40, which
+      # collides with opencv's libpng 1.6.58 on the PNG16_0 symbol version and
+      # breaks `import cv2` after Pillow loads — see scripts/download_weights.sh
+      # context).
+      - "Pillow>=10.4"
+      - safetensors             # CVLface AdaFace IR101 / ViT weight loaders
+      - lmdb                    # Python LMDB binding (not the conda-forge C lib)
+      - timm                    # AdaFace-ViT backbone
+      - insightface             # ArcFace / CosFace
+      - onnxruntime-gpu         # insightface runtime
+      - mxnet                   # insightface dependency
+      - retinaface-pytorch      # RetinaFace detector
+      - mtcnn                   # MTCNN-DS alignment (the pip 'mtcnn' package)
+      - tensorflow-cpu          # mtcnn pkg requires TF; CPU-only to avoid CUDA clash with PyTorch GPU
+      - deepface                # used by detector_lmdb_builder for face cropping
+      - retina-face             # RetinaFace TF backend (deepface bundles this)
+      - tf-keras                # required by retina-face under TF 2.16+ (Keras 3 compat shim)
+      - facenet-pytorch         # optional convenience
